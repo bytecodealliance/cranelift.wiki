@@ -13,11 +13,13 @@ Cranelift is being used in Spidermonkey (see also [this document](https://github
 - Ideally, run the test suite with Cranelift, and at least note failures in the associated bug, so we keep track of known failures over time.
 - And then upload them for review to a wasm peer. The second commit exists to separate meaningful changes from changes already reviewed on Cranelift's github repository. So this latter commit may only be rubberstamp by its reviewer.
 
-# Run Spidermonkey wasm test suite using Cranelift
+# Using a different repository or branch
 
-```
-$MOZROOT/js/src/jit-test/jit_test.py --args=”--wasm-compiler=cranelift” /path/to/built/shell/js wasm
-```
+Almost the same steps as above: instead of replacing the `rev` field by another hash commit in Gecko's top-level Cargo.toml file, you need to:
+
+- replace the repository username, if needed.
+- then point to a specific commit with `rev = COMMIT_HASH`, or a specific branch with `branch = BRANCH_NAME`.
+- and then, re-run `mach vendor rust` as usual.
 
 # Using a local Cranelift fork in Spidermonkey
 
@@ -40,3 +42,9 @@ rev = "538a0662bf90a1daa9921c10f34827ace134abf1"
 
 - `cd MOZROOT && ./mach vendor rust` to synchronize the global Cargo.lock file.
 - then compile as usual.
+
+# Running Spidermonkey wasm test suite using Cranelift
+
+```
+$MOZROOT/js/src/jit-test/jit_test.py --args=”--wasm-compiler=cranelift” /path/to/built/shell/js wasm
+```
