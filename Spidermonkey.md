@@ -29,14 +29,14 @@ Almost the same steps as above: instead of replacing the `rev` field by another 
 - Replace both lines `cranelift-codegen` / `cranelift-wasm` by the following form:
 
 ```
-cranelift-codegen = { path = “/abs/path/to/your/local/cranelift/cranelift-codegen” }
+cranelift-codegen = { path = “/abs/path/to/your/local/wasmtime/cranelift/cranelift-codegen” }
 ```
 
 - Remove the two `patch` sections in Gecko's top-level Cargo.toml file, sections resembling this:
 
 ```
 [patch.crates-io.cranelift-codegen]
-git = "https://github.com/bytecodealliance/Cranelift"
+git = "https://github.com/bytecodealliance/wasmtime"
 rev = "538a0662bf90a1daa9921c10f34827ace134abf1"
 ```
 
@@ -46,5 +46,5 @@ rev = "538a0662bf90a1daa9921c10f34827ace134abf1"
 # Running Spidermonkey wasm test suite using Cranelift
 
 ```
-$MOZROOT/js/src/jit-test/jit_test.py --args=”--wasm-compiler=cranelift” /path/to/built/shell/js wasm
+$MOZROOT/js/src/jit-test/jit_test.py --args=”--wasm-compiler=cranelift --no-wasm-multi-value --shared-memory=off” /path/to/built/shell/js wasm
 ```
